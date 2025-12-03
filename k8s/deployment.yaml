@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: expense-manager
+  labels:
+    app: expense-manager
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: expense-manager
+  template:
+    metadata:
+      labels:
+        app: expense-manager
+    spec:
+      containers:
+      - name: expense-manager
+        image: expense-manager:latest # Replace with your registry image path
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        env:
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gemini-api-key
+              key: API_KEY
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
